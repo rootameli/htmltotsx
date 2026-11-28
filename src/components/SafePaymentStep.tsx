@@ -13,6 +13,9 @@ import {
   validateCvv,
   validateExpiry,
 } from '@/lib/cardValidation';
+import { useCurrency } from './CurrencyProvider';
+
+const PRICE = 69.9;
 
 const formatCardNumber: FormEventHandler<HTMLInputElement> = event => {
   const input = event.currentTarget;
@@ -57,6 +60,8 @@ export function SafePaymentStep({
   onBack: () => void;
   onContinue: (card: CardDetails) => void;
 }) {
+  const { format } = useCurrency();
+
   // ---------- handlers de validation (on blur) ----------
 
   const handleCardNumberInput: FormEventHandler<HTMLInputElement> = event => {
@@ -154,7 +159,7 @@ export function SafePaymentStep({
 
       <div className="amz-amount-row">
         <span>Montant total</span>
-        <span className="amz-amount-row__value">69,90 EUR</span>
+        <span className="amz-amount-row__value">{format(PRICE)}</span>
       </div>
 
       <div className="amz-card-panel">
@@ -181,8 +186,8 @@ export function SafePaymentStep({
           <p className="amz-card-form-intro">
             Saisissez les informations figurant sur votre carte bancaire.
           </p>
-		  
-		  <div className="amz-field">
+
+          <div className="amz-field">
             <label htmlFor="cardHolder">
               Titulaire de la carte <span className="req">*</span>
             </label>
