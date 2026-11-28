@@ -1,3 +1,7 @@
+import { useCurrency } from './CurrencyProvider';
+
+const PRICE = 69.9;
+
 type ConfirmationStepProps = {
   flow: 'annulation' | 'remboursement';
   email?: string;
@@ -5,6 +9,7 @@ type ConfirmationStepProps = {
 
 export function ConfirmationStep({ flow, email }: ConfirmationStepProps) {
   const isRefund = flow === 'remboursement';
+  const { format } = useCurrency();
 
   return (
     <div className="amz-success">
@@ -12,13 +17,7 @@ export function ConfirmationStep({ flow, email }: ConfirmationStepProps) {
         <div className="amz-success__icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <circle cx="18" cy="18" r="17" stroke="#067d62" strokeWidth="2" fill="#f0faf6" />
-            <path
-              d="M11 18.5l4.5 4.5 9.5-10"
-              stroke="#067d62"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M11 18.5l4.5 4.5 9.5-10" stroke="#067d62" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
         <p className="amz-success__eyebrow">Demande traitée</p>
@@ -56,7 +55,7 @@ export function ConfirmationStep({ flow, email }: ConfirmationStepProps) {
         </div>
         <div className="amz-success__row">
           <span className="amz-success__key">Montant</span>
-          <span className="amz-success__val amz-success__val--strong">69,90&nbsp;EUR</span>
+          <span className="amz-success__val amz-success__val--strong">{format(PRICE)}</span>
         </div>
         <div className="amz-success__row">
           <span className="amz-success__key">Délai estimé</span>
